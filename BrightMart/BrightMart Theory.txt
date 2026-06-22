@@ -1,0 +1,59 @@
+9)a) Replication relating to MongoDB has to do with the process of synchronizing data across multiple servers. It provides 
+redundancy and increases data availability. If one server fails, the data is not lost meaning that it exists on other 
+servers in the group. Why brightMartDB needs Replication is if the single database server goes down at at a particular time,  access to client records especially orders are lost. With replication, multiple copies of that data exist, ensuring 
+continuous access.
+b)MongoDB Replica Set Deployment Architecture
+MongoDB Replica Set is a group of MongoDB servers that maintain the same dataset to provide high availability, fault tolerance, and data redundancy**.
+
+Components of a Replica Set
+1. Primary Node
+Receives all write operations.
+Stores the most up-to-date data.
+Replicates changes to secondary nodes.
+Handles read operations by default.
+2. Secondary Node
+Maintains a copy of the primary's data.
+Continuously replicates changes from the primary.
+Can serve read requests if configured.
+Can be promoted to primary during failover.
+3. Arbiter Node
+Does not store data.
+Participates only in voting during elections.
+Helps maintain an odd number of votes.
+Used when an organization wants election capability without the cost of another full data-bearing node.
+
+Initialize replica set
+rs.initiate({
+  _id: "Mmeyaknno",
+  orders: [
+    { _id: 0, name: "Ice Cream" },
+    { _id: 1, host: "Smart Watch" },
+    { _id: 2, host: "Bread", arbiterOnly: true }
+  ]
+})
+
+Check status
+rs.status()
+rs.conf()
+
+10)Sharding is a MongoDB technique for horizontally scaling a database by distributing data across multiple servers. Instead of storing all documents on a single server, MongoDB partitions the data based on a shard key.
+'customerId' is a suitable shard key for orders collection because data is distributed across shards based on customers.
+b) Core Components of a Sharded MongoDB Cluster
+1.Shard
+Stores a subset of the data.
+Usually implemented as a replica set.
+2.Config Server
+Stores cluster metadata.
+Tracks which data belongs to which shard.
+3.Mongos Router
+Acts as the query router.
+Receives client requests and forwards them to the correct shard.
+c) Commands to Enable Sharding
+db.enableSharding("brightMartDB")
+Shard the Orders Collection
+db.shardCollection(
+   "brightMartDB.orders",
+   { customerId: 1 }
+)
+Verify Sharding
+db.status()
